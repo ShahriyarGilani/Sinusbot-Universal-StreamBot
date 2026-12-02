@@ -1,4 +1,4 @@
-# Local credentials and runtime data
+# Local secrets and runtime state — never commit these.
 .env
 .env.*
 !.env.example

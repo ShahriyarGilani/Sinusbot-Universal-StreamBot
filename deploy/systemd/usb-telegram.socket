@@ -1,0 +1,17 @@
+[Unit]
+DefaultDependencies=no
+Conflicts=shutdown.target
+Before=shutdown.target
+Description=Private StreamBot Telegram worker socket
+BindsTo=usb-egress.service
+After=usb-egress.service
+
+[Socket]
+ListenStream=/run/usb-telegram.sock
+Accept=yes
+SocketUser=usb-engine
+SocketGroup=usb-engine
+SocketMode=0600
+MaxConnections=1
+Backlog=1
+RemoveOnStop=yes

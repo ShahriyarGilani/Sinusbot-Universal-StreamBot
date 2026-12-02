@@ -1,0 +1,37 @@
+[Unit]
+Description=StreamBot Telegram media worker
+BindsTo=usb-egress.service usb-telegram.socket
+After=usb-egress.service usb-telegram.socket
+CollectMode=inactive-or-failed
+
+[Service]
+Type=exec
+User=usb-engine
+Group=usb-engine
+ExecStart=/opt/universal-streambot/telegram-preflight/venv/bin/python -u /opt/universal-streambot/telegram-preflight/telegram_worker.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+RuntimeMaxSec=610
+TimeoutStopSec=5
+KillMode=control-group
+UMask=0077
+LimitFSIZE=110M
+MemoryMax=300M
+TasksMax=64
+Nice=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ReadWritePaths=/var/lib/universal-streambot-telegram
+InaccessiblePaths=-/opt/sinusbot -/run/docker.sock -/run/containerd/containerd.sock -/run/dbus/system_bus_socket -/opt/universal-streambot/cookies.txt -/opt/universal-streambot/secret
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+UnsetEnvironment=HTTP_PROXY HTTPS_PROXY ALL_PROXY FTP_PROXY NO_PROXY http_proxy https_proxy all_proxy ftp_proxy no_proxy
+Environment=HOME=/var/lib/universal-streambot-telegram
